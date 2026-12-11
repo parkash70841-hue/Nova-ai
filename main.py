@@ -16,6 +16,7 @@ APP_NAME = os.environ.get("APP_NAME", "NOVA AI")
 APP_SHORT_NAME = os.environ.get("APP_SHORT_NAME", "NOVA AI")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 # Render automatically sets RENDER_EXTERNAL_URL for web services.
 # You can also set APP_URL manually in Render Environment Variables.
@@ -68,7 +69,7 @@ SYSTEM_PROMPT = (
 def get_chat(session_id: str):
     if session_id not in user_chats:
         user_chats[session_id] = client.chats.create(
-            model="gemini-2.5-flash",
+            model=GEMINI_MODEL,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_PROMPT,
                 tools=MY_TOOLS,
